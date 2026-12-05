@@ -725,7 +725,7 @@ function exportToExcel() {
     const link = document.createElement("a");
     const url = URL.createObjectURL(blob);
     link.setAttribute("href", url);
-    link.setAttribute("download", "DUST_Out_Bookings.csv");
+    link.setAttribute("download", "Sohail_Cleaning_Services_Bookings.csv");
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -840,7 +840,7 @@ function sendWhatsAppBill() {
     // =============================================
     // IMPORTANT: Neeche apna UPI ID daal do
     let upiId = '9652229160-2@ibl';  // <-- APNA UPI ID YAHAN DAALO
-    let merchantName = 'DUST Out';
+    let merchantName = 'Sohail Cleaning Services';
     let transactionNote = `Payment for ${currentBillingJob.id}`;
     
     // UPI Deep Link - Ye link click karne se GPay/PhonePe khulega
@@ -857,7 +857,7 @@ function sendWhatsAppBill() {
                          `💰 Amount: *${price}*\n`;
 
     // WhatsApp Digital Receipt Message with Payment Link
-    let msg = `*🧾 DUST Out - Bill & Payment*\n` +
+    let msg = `*🧾 Sohail Cleaning Services - Bill & Payment*\n` +
               `━━━━━━━━━━━━━━━━━━━━━━\n\n` +
               `Hello *${currentBillingJob.name}* ji,\n\n` +
               `Aapki service complete ho gayi hai! ✅\n\n` +
@@ -870,10 +870,10 @@ function sendWhatsAppBill() {
               `💰 *TOTAL AMOUNT: ${price}*\n` +
               `${paymentSection}\n` +
               `━━━━━━━━━━━━━━━━━━━━━━\n` +
-              `🙏 Thank you for choosing *DUST Out*!\n` +
+              `🙏 Thank you for choosing *Sohail Cleaning Services*!\n` +
               `We ensure 100% Safe & Clean Water. 💧\n\n` +
               `📞 Helpline: +91 98765 43210\n` +
-              `🌐 www.dustout.in\n\n` +
+              `🌐 www.sohailcleaningservices.in\n\n` +
               `_Ye aapka digital bill + receipt hai._`;
 
     // WhatsApp URL banao
@@ -1438,7 +1438,7 @@ function sendWhatsAppBill() {
     let upiLink = `upi://pay?pa=${upiId}&pn=DUST%20Out&am=${amountOnly}&cu=INR&tn=Payment%20for%20${currentBillingJob.id}`;
     
     // WhatsApp Message
-    let msg = `*🧾 DUST Out - Bill*\n` +
+    let msg = `*🧾 Sohail Cleaning Services - Bill*\n` +
               `━━━━━━━━━━━━━━━━━━\n\n` +
               `Hello *${currentBillingJob.name}* ji,\n\n` +
               `Aapki service complete! ✅\n\n` +
@@ -1455,7 +1455,7 @@ function sendWhatsAppBill() {
               `_Link click karo → UPI app khulega → PIN dalo → Done!_\n\n` +
               `*OR* UPI ID: *${upiId}*\n\n` +
               `━━━━━━━━━━━━━━━━━━\n` +
-              `🙏 Thank you for choosing *DUST Out*! 💧`;
+              `🙏 Thank you for choosing *Sohail Cleaning Services*! 💧`;
 
     let waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
     

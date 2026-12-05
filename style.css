@@ -1885,9 +1885,9 @@ footer {
     .detail-header { flex-direction: column; gap: 15px; }
     .detail-price { align-items: flex-start; }
 }
-/* Naya DUST Out Brand Name Styling */
+/* Sohail Cleaning Services Brand Name Styling */
 .hero-brand-name {
-    font-size: rem; /* Main headline (2.6rem) se thoda chhota */
+    font-size: clamp(1rem, 2.4vw, 1.4rem); /* Long brand name - responsive */
     color: #64ffda; /* Cyan color jo theme ke sath match karega */
     font-family: var(--font-heading);
     font-weight: 800;
