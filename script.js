@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <img src="${service.img}" alt="icon">
                         <span>${service.title} - ${service.price}</span>
                     </div>
-                    <i class="fa-solid fa-check" style="color:green"></i>
+                    <i class="fa-solid fa-check" style="color:var(--teal)"></i>
                 `;
                 hiddenInput.value = `${service.title} (${service.price})`;
                 optionsList.classList.remove('active');
@@ -326,7 +326,7 @@ function renderAdminPanel() {
             } else if (booking.status === 'Cancelled') {
                 actionBtns += `<span style="color:#dc3545; font-size:0.85rem; font-weight:bold; margin-left:5px;">❌ Cancelled</span>`;
             } else {
-                actionBtns += `<span style="color:#2e7d32; font-size:0.85rem; font-weight:bold; margin-left:5px;">✔️ Done</span>`;
+                actionBtns += `<span style="color:var(--teal); font-size:0.85rem; font-weight:bold; margin-left:5px;">✔️ Done</span>`;
             }
             actionBtns += `</div>`;
 
@@ -338,10 +338,10 @@ function renderAdminPanel() {
                 <td><strong>${booking.id}</strong></td>
                 <td>
                     ${booking.name}<br>
-                    <small style="color:#666"><i class="fa-solid fa-phone"></i> ${booking.phone}</small><br>
-                    <small style="color:#17a2b8" title="${booking.address}"><i class="fa-solid fa-location-dot"></i> ${shortAddress}</small>
+                    <small style="color:var(--muted)"><i class="fa-solid fa-phone"></i> ${booking.phone}</small><br>
+                    <small style="color:var(--teal)" title="${booking.address}"><i class="fa-solid fa-location-dot"></i> ${shortAddress}</small>
                 </td>
-                <td>${booking.date}<br><small style="color:#666"><i class="fa-regular fa-clock"></i> ${booking.time}</small></td>
+                <td>${booking.date}<br><small style="color:var(--muted)"><i class="fa-regular fa-clock"></i> ${booking.time}</small></td>
                 <td>${shortService}</td>
                 <td><span class="status-badge status-${booking.status.toLowerCase()}">${booking.status}</span></td>
                 <td>${actionBtns}</td>
@@ -384,10 +384,10 @@ function renderPartnerPanel() {
     const myJobs = bookings.filter(b => b.partnerAssigned && b.partnerName === currentLoggedInPartner);
 
     if(myJobs.length === 0) {
-        list.innerHTML = `<div style="text-align:center; padding: 50px 20px; background:#fff; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.05);">
-                            <i class="fa-solid fa-mug-hot" style="font-size:3rem; color:#ccc; margin-bottom:15px;"></i>
-                            <h3 style="color:#666;">Relax, ${currentLoggedInPartner}!</h3>
-                            <p style="color:#999;">You have no active jobs assigned right now.</p>
+        list.innerHTML = `<div style="text-align:center; padding: 50px 20px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.09); border-radius:12px;">
+                            <i class="fa-solid fa-mug-hot" style="font-size:3rem; color:var(--muted-dim); margin-bottom:15px;"></i>
+                            <h3 style="color:var(--muted);">Relax, ${currentLoggedInPartner}!</h3>
+                            <p style="color:var(--muted-dim);">You have no active jobs assigned right now.</p>
                           </div>`;
         return;
     }
@@ -432,14 +432,14 @@ function renderPartnerPanel() {
                         <i class="fa-solid fa-check-double"></i> Payment Received ✅
                     </button>
                 </div>
-                <p style="color:#f57c00; font-size:0.85rem; margin-top:10px;">
+                <p style="color:var(--warn); font-size:0.85rem; margin-top:10px;">
                     <i class="fa-solid fa-clock"></i> Waiting for customer payment...
                 </p>
             `;
         } 
         else if(job.status === 'Completed') {
             // Job completed
-            buttons = `<span style="color:#2e7d32; font-weight:bold; font-size:1.1rem;">
+            buttons = `<span style="color:var(--teal); font-weight:bold; font-size:1.1rem;">
                         <i class="fa-solid fa-circle-check"></i> Job Completed & Paid ✅
                        </span>`;
         }
@@ -454,26 +454,26 @@ function renderPartnerPanel() {
         card.innerHTML = `
             <div style="width:100%">
                 <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:15px; flex-wrap:wrap; gap:10px;">
-                    <h3 style="color:var(--primary-blue); margin:0;">${job.type}</h3>
+                    <h3 style="color:#fff; margin:0;">${job.type}</h3>
                     <span class="status-badge status-${statusClass}" style="font-size:1rem;">${statusText}</span>
                 </div>
                 
-                <div style="background:#f8fafc; padding:15px; border-radius:8px; margin-bottom:15px;">
+                <div style="background:rgba(255,255,255,.04); padding:15px; border-radius:8px; margin-bottom:15px;">
                     <p style="margin-bottom:8px;"><strong><i class="fa-solid fa-user"></i> Customer:</strong> ${job.name} 
-                        <a href="tel:${job.phone}" style="color:#17a2b8; text-decoration:none; margin-left:10px; font-weight:bold;">
+                        <a href="tel:${job.phone}" style="color:var(--teal); text-decoration:none; margin-left:10px; font-weight:bold;">
                             <i class="fa-solid fa-phone"></i> Call Now
                         </a>
                     </p>
                     <p style="margin-bottom:8px;"><strong><i class="fa-solid fa-location-dot"></i> Address:</strong> ${job.address}</p>
-                    <a href="${mapLink}" target="_blank" style="display:inline-block; margin-top:5px; color:#2e7d32; font-weight:bold; text-decoration:none;">
+                    <a href="${mapLink}" target="_blank" style="display:inline-block; margin-top:5px; color:var(--teal); font-weight:bold; text-decoration:none;">
                         <i class="fa-solid fa-map-location-dot"></i> Navigate with Google Maps
                     </a>
                 </div>
                 
                 <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:15px; align-items:center;">
                     <div>
-                        <p style="color:#666; font-size:0.9rem; margin-bottom:3px;"><i class="fa-regular fa-calendar"></i> Date: <strong>${job.date}</strong></p>
-                        <p style="color:#666; font-size:0.9rem;"><i class="fa-regular fa-clock"></i> Time: <strong>${job.time}</strong></p>
+                        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:3px;"><i class="fa-regular fa-calendar"></i> Date: <strong>${job.date}</strong></p>
+                        <p style="color:var(--muted); font-size:0.9rem;"><i class="fa-regular fa-clock"></i> Time: <strong>${job.time}</strong></p>
                     </div>
                     <div style="text-align:right;">
                         ${buttons}
@@ -574,19 +574,19 @@ function openServiceDetail(service) {
             <div class="detail-header">
                 <div>
                     <h2>${service.title}</h2>
-                    <div class="rating" style="font-size:1.1rem; color:#f59e0b; font-weight:bold;">
+                    <div class="rating" style="font-size:1.1rem; color:var(--gold); font-weight:bold;">
                         <i class="fa-solid fa-award"></i> ${service.rating}
                     </div>
                 </div>
                 <div class="detail-price">
                     ${service.price} 
-                    <small style="color:#888; text-decoration:line-through; font-size:1.1rem; font-weight:normal;">${service.oldPrice}</small>
+                    <small style="color:var(--muted); text-decoration:line-through; font-size:1.1rem; font-weight:normal;">${service.oldPrice}</small>
                 </div>
             </div>
             
             <p class="detail-desc">${dummyDesc}</p>
             
-            <h3 style="color:var(--primary-blue);">What's Included in this Service:</h3>
+            <h3 style="color:#fff;">What's Included in this Service:</h3>
             <ul class="detail-features">
                 <li><i class="fa-solid fa-check"></i> High-quality cleaning by trained professionals</li>
                 <li><i class="fa-solid fa-check"></i> 100% Eco-friendly & safe chemicals used</li>
@@ -615,7 +615,7 @@ function bookPreselectedService(title, price, img) {
                 <img src="${img}" alt="icon">
                 <span>${title} - ${price}</span>
             </div>
-            <i class="fa-solid fa-check" style="color:green"></i>
+            <i class="fa-solid fa-check" style="color:var(--teal)"></i>
         `;
         
         hiddenInput.value = `${title} (${price})`;
@@ -642,17 +642,17 @@ function viewBookingDetails(id) {
         <div class="detail-item"><span class="detail-label">Current Status</span><span class="detail-value status-badge status-${booking.status.toLowerCase()}">${booking.status}</span></div>
         
         <div class="detail-item"><span class="detail-label">Customer Name</span><span class="detail-value">${booking.name}</span></div>
-        <div class="detail-item"><span class="detail-label">Phone Number</span><span class="detail-value"><a href="tel:${booking.phone}" style="color:#17a2b8; text-decoration:none;"><i class="fa-solid fa-phone"></i> ${booking.phone}</a></span></div>
+        <div class="detail-item"><span class="detail-label">Phone Number</span><span class="detail-value"><a href="tel:${booking.phone}" style="color:var(--teal); text-decoration:none;"><i class="fa-solid fa-phone"></i> ${booking.phone}</a></span></div>
         
         <div class="detail-item" style="grid-column: 1 / -1;">
             <span class="detail-label">Full Address / Location</span>
             <span class="detail-value">${booking.address}</span><br>
-            <a href="${mapLink}" target="_blank" style="display:inline-block; margin-top:8px; background:#e8f5e9; color:#2e7d32; padding:5px 10px; border-radius:4px; text-decoration:none; font-size:0.85rem; font-weight:bold;">
+            <a href="${mapLink}" target="_blank" style="display:inline-block; margin-top:8px; background:#e8f5e9; color:var(--teal); padding:5px 10px; border-radius:4px; text-decoration:none; font-size:0.85rem; font-weight:bold;">
                 <i class="fa-solid fa-map-location-dot"></i> Open in Google Maps
             </a>
         </div>
         
-        <div class="detail-item" style="grid-column: 1 / -1;"><span class="detail-label">Service Selected & Price</span><span class="detail-value" style="color:#1C3F78;">${booking.type}</span></div>
+        <div class="detail-item" style="grid-column: 1 / -1;"><span class="detail-label">Service Selected & Price</span><span class="detail-value" style="color:#fff;">${booking.type}</span></div>
         
         <div class="detail-item"><span class="detail-label">Tank Capacity</span><span class="detail-value">${booking.capacity}</span></div>
         <div class="detail-item"><span class="detail-label">Assigned Partner</span><span class="detail-value">${booking.partnerAssigned ? booking.partnerName : 'Not Assigned Yet'}</span></div>
@@ -782,10 +782,10 @@ function openBillingModal(jobId) {
     
     if(billSummary) {
         billSummary.innerHTML = `
-            <p style="color:#666; font-size:0.9rem; margin-bottom:5px;">Booking ID: <strong>${job.id}</strong></p>
-            <p style="color:#333; font-weight:bold; margin-bottom:5px;">Customer: ${job.name}</p>
-            <p style="color:#666; font-size:0.9rem; margin-bottom:5px;">📱 Phone: <strong>${job.phone}</strong></p>
-            <p style="color:#1C3F78; margin-bottom:10px;">${job.type}</p>
+            <p style="color:var(--muted); font-size:0.9rem; margin-bottom:5px;">Booking ID: <strong>${job.id}</strong></p>
+            <p style="color:var(--ink-soft); font-weight:bold; margin-bottom:5px;">Customer: ${job.name}</p>
+            <p style="color:var(--muted); font-size:0.9rem; margin-bottom:5px;">📱 Phone: <strong>${job.phone}</strong></p>
+            <p style="color:#fff; margin-bottom:10px;">${job.type}</p>
             <h2 style="color: #d97706; font-size: 2rem; margin:0;">Total Due: ${price}</h2>
         `;
     }
@@ -948,10 +948,29 @@ function confirmPaymentReceived(jobId) {
     }
 }
 
-// Updated: finalizeJobAndPayment - Ab ye sirf bill close karega, complete nahi
-function finalizeJobAndPaymentOLD() {
-    // Ye function ab use nahi hoga
+// Closes the bill safely. Payment is recorded by the Cash / Online buttons,
+// which is what actually marks the job Completed.
+function finalizeJobAndPayment() {
+    if (!currentBillingJob) {
+        alert('No active bill open.');
+        return;
+    }
+
+    const index = bookings.findIndex(b => b.id === currentBillingJob.id);
+    if (index !== -1 && bookings[index].status !== 'Completed') {
+        alert('Please record the payment first: tap CASH or ONLINE. The job closes automatically once payment is saved.');
+        return;
+    }
+
+    closeAdminModal('billing-modal');
+    currentBillingJob = null;
+
+    if (typeof renderAdminPanel === 'function') renderAdminPanel();
+    if (typeof renderPartnerPanel === 'function') renderPartnerPanel();
 }
+
+// Kept for backwards compatibility with older markup.
+function finalizeJobAndPaymentOLD() {}
 /* ==========================================
    🔥 NEW COMPLETE PARTNER & BILLING SYSTEM
    ========================================== */
@@ -1141,7 +1160,7 @@ function renderJobCard(container, job) {
                     <i class="fa-solid fa-redo"></i> Re-open Bill
                 </button>
             </div>
-            <p style="color:#f57c00; font-size:0.85rem; margin-top:10px;">
+            <p style="color:var(--warn); font-size:0.85rem; margin-top:10px;">
                 <i class="fa-solid fa-clock"></i> Waiting for payment confirmation...
             </p>
         `;
@@ -1153,31 +1172,31 @@ function renderJobCard(container, job) {
     card.innerHTML = `
         <div style="width:100%">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:15px; flex-wrap:wrap; gap:10px;">
-                <h3 style="color:var(--primary-blue); margin:0;">${job.type}</h3>
+                <h3 style="color:#fff; margin:0;">${job.type}</h3>
                 <span class="status-badge status-${job.status.toLowerCase().replace(' ', '-')}" style="font-size:0.9rem;">${job.status}</span>
             </div>
             
-            <div style="background:#f8fafc; padding:15px; border-radius:8px; margin-bottom:15px;">
+            <div style="background:rgba(255,255,255,.04); padding:15px; border-radius:8px; margin-bottom:15px;">
                 <p style="margin-bottom:8px;">
                     <strong><i class="fa-solid fa-user"></i> Customer:</strong> ${job.name} 
-                    <a href="tel:${job.phone}" style="color:#17a2b8; text-decoration:none; margin-left:10px; font-weight:bold;">
+                    <a href="tel:${job.phone}" style="color:var(--teal); text-decoration:none; margin-left:10px; font-weight:bold;">
                         <i class="fa-solid fa-phone"></i> Call
                     </a>
                 </p>
                 <p style="margin-bottom:8px;">
                     <strong><i class="fa-solid fa-location-dot"></i> Address:</strong> ${job.address}
                 </p>
-                <a href="${mapLink}" target="_blank" style="display:inline-block; margin-top:5px; color:#2e7d32; font-weight:bold; text-decoration:none;">
+                <a href="${mapLink}" target="_blank" style="display:inline-block; margin-top:5px; color:var(--teal); font-weight:bold; text-decoration:none;">
                     <i class="fa-solid fa-map-location-dot"></i> Open in Maps
                 </a>
             </div>
             
             <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:15px; align-items:center;">
                 <div>
-                    <p style="color:#666; font-size:0.9rem; margin-bottom:3px;">
+                    <p style="color:var(--muted); font-size:0.9rem; margin-bottom:3px;">
                         <i class="fa-regular fa-calendar"></i> Date: <strong>${job.date}</strong>
                     </p>
-                    <p style="color:#666; font-size:0.9rem;">
+                    <p style="color:var(--muted); font-size:0.9rem;">
                         <i class="fa-regular fa-clock"></i> Time: <strong>${job.time}</strong>
                     </p>
                 </div>
@@ -1243,7 +1262,7 @@ function openBillingModal(jobId) {
 
     // UPI QR Code
     let upiId = '9652229160-2@ibl';
-    let upiString = `upi://pay?pa=${upiId}&pn=DUST%20Out&am=${amountOnly}&cu=INR`;
+    let upiString = `upi://pay?pa=${upiId}&pn=Sohail%20Cleaning%20Services&am=${amountOnly}&cu=INR`;
     let qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiString)}`;
 
     // Set QR code
@@ -1268,9 +1287,9 @@ function openBillingModal(jobId) {
     const billSummary = document.getElementById('bill-summary');
     if(billSummary) {
         billSummary.innerHTML = `
-            <p style="color:#666; font-size:0.85rem; margin-bottom:8px;">Booking ID: <strong>${job.id}</strong></p>
-            <p style="color:#333; font-weight:bold; font-size:1.1rem; margin-bottom:8px;">${job.name}</p>
-            <p style="color:#1C3F78; margin-bottom:15px; font-size:0.95rem;">${job.type}</p>
+            <p style="color:var(--muted); font-size:0.85rem; margin-bottom:8px;">Booking ID: <strong>${job.id}</strong></p>
+            <p style="color:var(--ink-soft); font-weight:bold; font-size:1.1rem; margin-bottom:8px;">${job.name}</p>
+            <p style="color:#fff; margin-bottom:15px; font-size:0.95rem;">${job.type}</p>
             <div style="background: linear-gradient(135deg, #1C3F78, #46BCC6); color:#fff; padding:15px; border-radius:8px;">
                 <p style="font-size:0.9rem; margin-bottom:5px;">Total Amount</p>
                 <h2 style="font-size: 2.2rem; margin:0;">${price}</h2>
@@ -1435,7 +1454,7 @@ function sendWhatsAppBill() {
     
     // UPI Payment Link
     let upiId = '9652229160-2@ibl';
-    let upiLink = `upi://pay?pa=${upiId}&pn=DUST%20Out&am=${amountOnly}&cu=INR&tn=Payment%20for%20${currentBillingJob.id}`;
+    let upiLink = `upi://pay?pa=${upiId}&pn=Sohail%20Cleaning%20Services&am=${amountOnly}&cu=INR&tn=Payment%20for%20${currentBillingJob.id}`;
     
     // WhatsApp Message
     let msg = `*🧾 Sohail Cleaning Services - Bill*\n` +
@@ -1469,3 +1488,170 @@ function sendWhatsAppBill() {
     
     window.open(waUrl, '_blank');
 }
+
+
+/* =====================================================================
+   SOHAIL CLEANING SERVICES — dark redesign helpers
+   (home previews, pricing page, gallery lightbox, contact form, reveals)
+   ===================================================================== */
+
+function parseRupees(str) {
+    if (!str) return 0;
+    const m = String(str).replace(/,/g, '').match(/(\d+)/);
+    return m ? parseInt(m[1], 10) : 0;
+}
+
+function serviceCardMarkup(service) {
+    const isBest = service.rating === 'Best Service';
+    const icon = isBest ? 'fa-award' : 'fa-star';
+    return `
+        <img src="${service.img}" class="service-img" alt="${service.title}">
+        <div class="service-content">
+            <h3>${service.title}</h3>
+            <div class="rating"><i class="fa-solid ${icon}"></i> ${service.rating}</div>
+            <div class="price-box">
+                <span class="price">${service.price}</span>
+                ${service.oldPrice ? `<span class="old-price">${service.oldPrice}</span>` : ''}
+            </div>
+            <button class="btn-primary-uds btn-book-large" type="button">Book now <i class="fa-solid fa-arrow-right"></i></button>
+        </div>`;
+}
+
+function renderHomeServices() {
+    const grid = document.getElementById('home-services-grid');
+    if (!grid) return;
+    servicesData.slice(0, 3).forEach(service => {
+        const card = document.createElement('div');
+        card.className = 'service-card';
+        card.innerHTML = serviceCardMarkup(service);
+        card.addEventListener('click', () => openServiceDetail(service));
+        grid.appendChild(card);
+    });
+}
+
+function renderPricingPage() {
+    const grid = document.getElementById('pricing-grid');
+    if (!grid) return;
+
+    servicesData.forEach((service, index) => {
+        const price = parseRupees(service.price);
+        const old = parseRupees(service.oldPrice);
+        const save = old > price ? Math.round((1 - price / old) * 100) : 0;
+        const featured = index === 0;
+
+        const card = document.createElement('div');
+        card.className = 'price-card' + (featured ? ' featured' : '');
+        card.innerHTML = `
+            ${featured ? '<span class="price-tag">Most booked</span>' : ''}
+            <h3>${service.title}</h3>
+            <div class="amount">
+                <b>${service.price}</b>
+                ${service.oldPrice ? `<s>${service.oldPrice}</s>` : ''}
+            </div>
+            ${save ? `<div class="save"><i class="fa-solid fa-tags"></i> Save ${save}% today</div>`
+                   : `<div class="save"><i class="fa-solid fa-tags"></i> Flat starting rate</div>`}
+            <ul>
+                <li><i class="fa-solid fa-check"></i> Verified, uniformed technician</li>
+                <li><i class="fa-solid fa-check"></i> All equipment &amp; materials included</li>
+                <li><i class="fa-solid fa-check"></i> Digital bill on WhatsApp</li>
+                <li><i class="fa-solid fa-check"></i> Pay by cash or UPI after service</li>
+            </ul>
+            <button class="btn-primary-uds" type="button">Book this service</button>`;
+        card.querySelector('button').addEventListener('click', () => {
+            bookPreselectedService(service.title, service.price, service.img);
+        });
+        grid.appendChild(card);
+    });
+}
+
+/* ---------------- gallery lightbox ---------------- */
+function openLightbox(figure) {
+    const img = figure.querySelector('img');
+    const box = document.getElementById('lightbox');
+    const target = document.getElementById('lightbox-img');
+    if (!img || !box || !target) return;
+    target.src = img.currentSrc || img.src;
+    target.alt = img.alt || 'Gallery image';
+    box.classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox(event) {
+    const box = document.getElementById('lightbox');
+    if (!box) return;
+    if (event && event.type === 'click' && event.target.tagName === 'IMG') return;
+    box.classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLightbox();
+});
+
+/* ---------------- contact form -> WhatsApp ---------------- */
+function sendContactMessage(event) {
+    event.preventDefault();
+    const name = (document.getElementById('contact-name') || {}).value || '';
+    const phone = (document.getElementById('contact-phone') || {}).value || '';
+    const message = (document.getElementById('contact-message') || {}).value || '';
+    const text = `*New enquiry — Sohail Cleaning Services*\n\n` +
+                 `Name: ${name}\nPhone: ${phone}\n\n${message}`;
+    window.open(`https://wa.me/919652229160?text=${encodeURIComponent(text)}`, '_blank');
+}
+
+/* ---------------- scroll reveal ---------------- */
+function initReveal() {
+    const targets = document.querySelectorAll(
+        '.service-card, .step-card, .testimonial-card, .price-card, .gallery-item, .equip-card, .stat-item, .contact-card'
+    );
+    if (!('IntersectionObserver' in window)) return;
+
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('in');
+                io.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    targets.forEach((el, i) => {
+        el.classList.add('reveal');
+        el.style.transitionDelay = `${Math.min(i % 6, 5) * 60}ms`;
+        io.observe(el);
+    });
+}
+
+/* ---------------- mobile drawer overlay ---------------- */
+document.addEventListener('DOMContentLoaded', () => {
+    renderHomeServices();
+    renderPricingPage();
+    initReveal();
+
+    const overlay = document.getElementById('menu-overlay');
+    if (overlay) {
+        overlay.addEventListener('click', () => {
+            const nav = document.getElementById('nav-list');
+            if (nav) nav.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+    }
+
+    // keep the overlay in sync with the drawer
+    const toggle = document.getElementById('mobile-menu');
+    if (toggle) {
+        toggle.addEventListener('click', () => {
+            const nav = document.getElementById('nav-list');
+            setTimeout(() => {
+                if (overlay && nav) overlay.classList.toggle('active', nav.classList.contains('active'));
+            }, 0);
+        });
+    }
+
+    // mark the home page nav item on first load
+    if (typeof router === 'function') {
+        document.querySelectorAll('.nav-list a[data-nav]').forEach(a => {
+            a.classList.toggle('active', a.getAttribute('data-nav') === 'home');
+        });
+    }
+});
