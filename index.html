@@ -4,7 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sohail Cleaning Services | Premium Cleaning Services</title>
+    <meta name="description" content="Sohail Cleaning Services — professional water tank cleaning and maintenance for homes, offices and industries. ISO 9001:2015 certified, serving all of Kadapa. Book online in 2 minutes.">
+    <meta name="theme-color" content="#070B12">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="theme.css">
     <!-- Font Awesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts -->
@@ -21,23 +26,23 @@
         </a>
     </div>
     <!-- Navigation -->
-    <nav class="navbar">
-        <!-- Naya Logo Image Yahan Lagaya Hai -->
-<a href="#" onclick="router('home')" class="logo-link">
-    <img src="logo-sohail.png" alt="Sohail Cleaning Services Logo" class="logo-img">
-</a>
-        <div class="menu-toggle" id="mobile-menu">
+    <nav class="navbar" id="navbar">
+        <a href="#" onclick="router('home')" class="logo-link" aria-label="Sohail Cleaning Services home">
+            <span class="logo-chip"><img src="logo-sohail.png" alt="Sohail Cleaning Services" class="logo-img"></span>
+        </a>
+        <div class="menu-toggle" id="mobile-menu" aria-label="Open menu" role="button" tabindex="0">
             <span class="bar"></span>
             <span class="bar"></span>
             <span class="bar"></span>
         </div>
         <ul class="nav-list" id="nav-list">
-            <li><a href="#" onclick="router('home')">Home</a></li>
-            <li><a href="#" onclick="router('about')">About</a></li>
-            <li><a href="#" onclick="router('services')">Services</a></li>
-            <li><a href="#" onclick="router('equipment')">Equipment</a></li>
-            <li><a href="#" onclick="router('contact')">Contact</a></li>
-            <li><a href="#" class="btn-nav" onclick="router('booking')">Book Now</a></li>
+            <li><a href="#" data-nav="services" onclick="router('services')">Services</a></li>
+            <li><a href="#" data-nav="pricing" onclick="router('pricing')">Pricing</a></li>
+            <li><a href="#" data-nav="gallery" onclick="router('gallery')">Gallery</a></li>
+            <li><a href="#" data-nav="about" onclick="router('about')">About</a></li>
+            <li><a href="#" data-nav="faq" onclick="router('faq')">FAQ</a></li>
+            <li><a href="#" data-nav="contact" onclick="router('contact')">Contact</a></li>
+            <li><a href="#" class="btn-nav" onclick="router('booking')"><i class="fa-solid fa-calendar-check"></i> Book Now</a></li>
         </ul>
     </nav>
 
@@ -48,292 +53,164 @@
     <main id="app-container">
         
         <!-- HOME PAGE -->
-        <section id="home" class="page-section active">
-          <!-- NEW UDS STYLE HERO -->
-<header class="hero-uds">
-    <div class="hero-bg"></div>
-    <div class="hero-container">
-        <div class="hero-text">
-            <span class="hero-badge">🏆 #1 Trusted Cleaning Service</span>
-            <h1>We Handle the <span class="highlight">Dirty Work</span>So You Don't Have To</h1>
-            <p>We provide complete cleaning services and maintenance services for residential, commercial & industrial sectors.</p>
-<h2 class="hero-brand-name">Sohail Cleaning Services</h2>
-            <div class="hero-buttons">
-                <button class="btn-primary-uds" onclick="router('booking')">
-                    <i class="fa-solid fa-calendar-check"></i> Book Now
-                </button>
-                <button class="btn-secondary-uds" onclick="router('services')">
-                    <i class="fa-solid fa-list"></i> Our Services
-                </button>
-            </div>
-            <div class="hero-trust">
-                <div class="trust-item">
-                    <i class="fa-solid fa-shield-check"></i>
-                    <span>100% Safe</span>
-                </div>
-                <div class="trust-item">
-                    <i class="fa-solid fa-clock"></i>
-                    <span>On-Time Service</span>
-                </div>
-                <div class="trust-item">
-                    <i class="fa-solid fa-award"></i>
-                    <span>Certified Team</span>
-                </div>
-            </div>
-        </div>
-       <div class="hero-image">
-   <img src="hero-cleaner.png.png" alt="Sohail Cleaning Services Professional Cleaner">
-              <!-- Box 1: Kadapa Coverage -->
-            <div class="floating-card card-1">
-                <i class="fa-solid fa-location-dot"></i>
-                <div>
-                    <strong>Serving All of Kadapa</strong>
-                    <small>Fast & reliable local experts</small>
-                </div>
-            </div>
-            
-            <!-- Box 2: Satisfaction Guarantee -->
-            <div class="floating-card card-2">
-                <i class="fa-solid fa-shield-halved"></i>
-                <div>
-                    <strong>Satisfaction Guaranteed</strong>
-                    <small>Quality cleaning you can trust</small>
-                </div>
-            </div>
-        </div>
-    </div>
-</header>
+                <section id="home" class="page-section active">
 
-<!-- STATS COUNTER SECTION (UPDATED WITH NEW CARDS) -->
-<section class="stats-section">
-    <div class="stats-container">
-        
-        <!-- Card 1: 100% Cleaning Satisfaction -->
-        <div class="stat-item">
-            <div class="stat-icon"><i class="fa-solid fa-hand-sparkles"></i></div>
-            <div style="display:flex; justify-content:center; align-items:baseline;">
-                <div class="stat-number" data-target="100">0</div>
-                <span style="font-size: 2rem; font-weight: 700; color: #0a192f; margin-left: 2px;">%</span>
-            </div>
-            <div class="stat-label">Cleaning Satisfaction</div>
-        </div>
-        
-        <!-- Card 2: 0% Germs/Dirt Left Behind -->
-        <div class="stat-item">
-            <div class="stat-icon"><i class="fa-solid fa-virus-slash"></i></div>
-            <div style="display:flex; justify-content:center; align-items:baseline;">
-                <div class="stat-number" data-target="0">0</div>
-                <span style="font-size: 2rem; font-weight: 700; color: #0a192f; margin-left: 2px;">%</span>
-            </div>
-            <div class="stat-label">Germs & Dirt Left Behind</div>
-        </div>
-        
-        <!-- Card 3: 24/7 Booking Service -->
-        <div class="stat-item">
-            <div class="stat-icon"><i class="fa-solid fa-headset"></i></div>
-            <div style="display:flex; justify-content:center; align-items:baseline;">
-                <div class="stat-number" data-target="24">0</div>
-                <span style="font-size: 2rem; font-weight: 700; color: #0a192f; margin-left: 2px;">/7</span>
-            </div>
-            <div class="stat-label">Booking Service</div>
-        </div>
-        
-        <!-- Card 4: #1 Customer Satisfaction -->
-        <div class="stat-item">
-            <div class="stat-icon"><i class="fa-solid fa-trophy"></i></div>
-            <div style="display:flex; justify-content:center; align-items:baseline;">
-                <span style="font-size: 2rem; font-weight: 700; color: #0a192f; margin-right: 6px;">#</span>
-                <div class="stat-number" data-target="1">0</div>
-            </div>
-            <div class="stat-label">Customer Satisfaction</div>
-        </div>
-        
-    </div>
-</section>
-<!-- HOW IT WORKS SECTION -->
-<section class="how-it-works">
-    <div class="container">
-        <h2 class="section-title">How It Works</h2>
-        <p class="section-subtitle">Book your service in 4 simple steps</p>
-        
-        <div class="steps-container">
-            <!-- Step 1 -->
-            <div class="step-card">
-                <div class="step-number">1</div>
-                <div class="step-icon"><i class="fa-solid fa-calendar-check"></i></div>
-                <h3>Book Service</h3>
-                <p>Select your service & book appointment</p>
-            </div>
-            
-            <div class="step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-            
-            <!-- Step 2 -->
-            <div class="step-card">
-                <div class="step-number">2</div>
-                <div class="step-icon"><i class="fa-solid fa-phone"></i></div>
-                <h3>We Confirm</h3>
-                <p>We verify & share cleaner arrival time</p>
-            </div>
-            
-            <div class="step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-            
-            <!-- Step 3 -->
-            <div class="step-card">
-                <div class="step-number">3</div>
-                <div class="step-icon"><i class="fa-solid fa-user-check"></i></div>
-                <h3>Cleaner Arrives</h3>
-                <p>Our partner reaches & starts work</p>
-            </div>
-            
-            <div class="step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
-            
-            <!-- Step 4 -->
-            <div class="step-card">
-                <div class="step-number">4</div>
-                <div class="step-icon"><i class="fa-solid fa-circle-check"></i></div>
-                <h3>Done & Pay</h3>
-                <p>Verify work & make payment</p>
-            </div>
-        </div>
-    </div>
-</section>
-<!-- TESTIMONIALS SECTION (NEW) -->
-<section class="testimonials-section">
-    <div class="container">
-        <h2 class="section-title">What Our Customers Say</h2>
-        <p class="section-subtitle">Real reviews from real customers</p>
-        
-        <div class="testimonials-grid">
-            <div class="testimonial-card">
-                <div class="stars">
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                </div>
-                <p class="review-text">"Excellent service! The team was professional, on-time, and did a thorough cleaning of our underground tank. Highly recommended!"</p>
-                <div class="reviewer">
-                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Customer">
-                    <div>
-                        <strong>Rajesh Kumar</strong>
-                        <span>Homeowner, Delhi</span>
+            <!-- ================= HERO ================= -->
+            <header class="hero-uds">
+                <div class="hero-bg"></div>
+                <div class="hero-container">
+                    <div class="hero-text">
+                        <span class="hero-badge"><i class="fa-solid fa-shield-halved"></i> ISO 9001:2015 Certified &middot; Serving All of Kadapa</span>
+                        <h1>We Handle the <span class="highlight">Dirty Work</span> So You Don't Have To</h1>
+                        <p>Complete water tank cleaning and maintenance for homes, offices and industries — safe water, spotless spaces, and a team that actually shows up on time.</p>
+                        <div class="hero-buttons">
+                            <button class="btn-primary-uds" onclick="router('booking')"><i class="fa-solid fa-calendar-check"></i> Book a Cleaning</button>
+                            <button class="btn-secondary-uds" onclick="router('services')"><i class="fa-solid fa-grip"></i> Explore Services</button>
+                        </div>
+                        <div class="hero-trust">
+                            <span class="trust-item"><i class="fa-solid fa-clock"></i> 24/7 Booking</span>
+                            <span class="trust-item"><i class="fa-solid fa-leaf"></i> Food-grade &amp; eco-safe</span>
+                            <span class="trust-item"><i class="fa-solid fa-rotate-left"></i> Satisfaction guaranteed</span>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <div class="hero-photo-frame">
+                            <img src="hero-technician.png" alt="Sohail Cleaning Services technician ready for a tank cleaning job">
+                        </div>
+                        <div class="floating-card card-1">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div><strong>Serving All of Kadapa</strong><small>Fast &amp; reliable local experts</small></div>
+                        </div>
+                        <div class="floating-card card-2">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <div><strong>Satisfaction Guaranteed</strong><small>Quality cleaning you can trust</small></div>
+                        </div>
                     </div>
                 </div>
-            </div>
-            
-            <div class="testimonial-card">
-                <div class="stars">
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                </div>
-                <p class="review-text">"We use Sohail Cleaning Services for our apartment complex. They handle 20+ tanks and always deliver quality work. Very satisfied!"</p>
-                <div class="reviewer">
-                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Customer">
-                    <div>
-                        <strong>Priya Sharma</strong>
-                        <span>Society Secretary, Mumbai</span>
+            </header>
+
+            <!-- ================= STATS ================= -->
+            <section class="stats-section">
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fa-solid fa-hand-sparkles"></i></div>
+                        <div class="stat-number" data-target="100">0</div>
+                        <div class="stat-label">Cleanliness Satisfaction</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fa-solid fa-virus-slash"></i></div>
+                        <div class="stat-number" data-target="0">0</div>
+                        <div class="stat-label">Germs &amp; Dirt Left Behind</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fa-solid fa-headset"></i></div>
+                        <div class="stat-number" data-target="24">0</div>
+                        <div class="stat-label">Hour Booking Support</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fa-solid fa-trophy"></i></div>
+                        <div class="stat-number" data-target="1">0</div>
+                        <div class="stat-label">Customer-First Promise</div>
                     </div>
                 </div>
-            </div>
-            
-            <div class="testimonial-card">
-                <div class="stars">
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star-half-stroke"></i>
-                </div>
-                <p class="review-text">"Fast booking, reasonable prices, and excellent cleaning. The UV sanitization is a great add-on. Will definitely book again!"</p>
-                <div class="reviewer">
-                    <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="Customer">
-                    <div>
-                        <strong>Amit Patel</strong>
-                        <span>Business Owner, Pune</span>
+            </section>
+
+            <!-- ================= POPULAR SERVICES ================= -->
+            <section class="services-teaser" style="padding: 20px 0 70px;">
+                <div class="container">
+                    <h2 class="section-title">Most Booked Services</h2>
+                    <p class="section-subtitle">Transparent starting prices, verified technicians, zero mess left behind.</p>
+                    <div class="services-grid" id="home-services-grid"></div>
+                    <div style="text-align:center; margin-top: 34px;">
+                        <button class="btn-secondary-uds" onclick="router('services')">View all services <i class="fa-solid fa-arrow-right"></i></button>
                     </div>
                 </div>
-            </div>
-        </div>
-    </div>
-</section>
+            </section>
 
-<!-- FAQ SECTION (NEW) -->
-<section class="faq-section">
-    <div class="container">
-        <h2 class="section-title">Frequently Asked Questions</h2>
-        <p class="section-subtitle">Got questions? We've got answers!</p>
-        
-        <div class="faq-container">
-            <div class="faq-item">
-                <div class="faq-question">
-                    <span>How long does tank cleaning take?</span>
-                    <i class="fa-solid fa-chevron-down"></i>
+            <!-- ================= HOW IT WORKS ================= -->
+            <section class="how-it-works">
+                <div class="container">
+                    <h2 class="section-title">How It Works</h2>
+                    <p class="section-subtitle">Book your service in four simple steps</p>
+                    <div class="steps-container">
+                        <div class="step-card">
+                            <div class="step-number">01</div>
+                            <div class="step-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                            <h3>Book Service</h3>
+                            <p>Pick your service, date and time slot in under two minutes.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">02</div>
+                            <div class="step-icon"><i class="fa-solid fa-phone"></i></div>
+                            <h3>We Confirm</h3>
+                            <p>We verify your booking and share your cleaner's arrival time.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">03</div>
+                            <div class="step-icon"><i class="fa-solid fa-user-check"></i></div>
+                            <h3>Cleaner Arrives</h3>
+                            <p>Our partner reaches your location and starts the job.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">04</div>
+                            <div class="step-icon"><i class="fa-solid fa-circle-check"></i></div>
+                            <h3>Done &amp; Pay</h3>
+                            <p>Check the work, then pay by cash or UPI. Digital bill included.</p>
+                        </div>
+                    </div>
                 </div>
-                <div class="faq-answer">
-                    <p>For residential tanks (500-2000 litres), cleaning takes about 45-60 minutes. For larger commercial or industrial tanks, it may take 2-3 hours depending on the size and condition.</p>
-                </div>
-            </div>
-            
-            <div class="faq-item">
-                <div class="faq-question">
-                    <span>Is the cleaning process safe?</span>
-                    <i class="fa-solid fa-chevron-down"></i>
-                </div>
-                <div class="faq-answer">
-                    <p>Yes, absolutely! We use food-grade, eco-friendly cleaning agents that are completely safe for drinking water. Our UV sterilization ensures 99.9% germ-free water.</p>
-                </div>
-            </div>
-            
-            <div class="faq-item">
-                <div class="faq-question">
-                    <span>How often should I clean my water tank?</span>
-                    <i class="fa-solid fa-chevron-down"></i>
-                </div>
-                <div class="faq-answer">
-                    <p>We recommend cleaning your water tank every 6 months for residential use. For commercial establishments, quarterly cleaning is advisable to maintain hygiene standards.</p>
-                </div>
-            </div>
-            
-            <div class="faq-item">
-                <div class="faq-question">
-                    <span>What payment methods do you accept?</span>
-                    <i class="fa-solid fa-chevron-down"></i>
-                </div>
-                <div class="faq-answer">
-                    <p>We accept all payment methods including Cash, UPI (GPay, PhonePe, Paytm), Credit/Debit Cards, and Bank Transfer. Payment is collected after service completion.</p>
-                </div>
-            </div>
-            
-            <div class="faq-item">
-                <div class="faq-question">
-                    <span>Do you provide service in my area?</span>
-                    <i class="fa-solid fa-chevron-down"></i>
-                </div>
-                <div class="faq-answer">
-                    <p>We currently serve 50+ cities across India. Enter your location during booking, and our system will confirm if we have coverage in your area.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+            </section>
 
-<!-- === YEH SAHI WALA CODE HAI (END) === -->
+            <!-- ================= TESTIMONIALS ================= -->
+            <section class="testimonials-section">
+                <div class="container">
+                    <h2 class="section-title">What Our Customers Say</h2>
+                    <p class="section-subtitle">Real reviews from real customers</p>
+                    <div class="testimonials-grid">
+                        <div class="testimonial-card">
+                            <div class="stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="review-text">"Excellent service! The team was professional, on-time, and did a thorough cleaning of our underground tank. Highly recommended!"</p>
+                            <div class="reviewer">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Rajesh Kumar">
+                                <div><strong>Rajesh Kumar</strong><span>Homeowner, Delhi</span></div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card">
+                            <div class="stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="review-text">"We use Sohail Cleaning Services for our apartment complex. They handle 20+ tanks and always deliver quality work. Very satisfied!"</p>
+                            <div class="reviewer">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Priya Sharma">
+                                <div><strong>Priya Sharma</strong><span>Society Secretary, Mumbai</span></div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card">
+                            <div class="stars">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                            </div>
+                            <p class="review-text">"Fast booking, reasonable prices, and excellent cleaning. The UV sanitization is a great add-on. Will definitely book again!"</p>
+                            <div class="reviewer">
+                                <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="Amit Patel">
+                                <div><strong>Amit Patel</strong><span>Business Owner, Pune</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-<!-- CTA BANNER (NEW) -->
-<section class="cta-banner">
-    <div class="cta-content">
-        <h2>Ready to Get Your Tank Cleaned?</h2>
-        <p>Book now and get 10% off on your first service!</p>
-        <button class="btn-cta" onclick="router('booking')">
-            <i class="fa-solid fa-calendar-check"></i> Book Your Service Now
-        </button>
-    </div>
-</section>
-</section>
+            <!-- ================= CTA ================= -->
+            <section class="cta-banner">
+                <div class="cta-content">
+                    <h2>Ready to Get Your Tank Cleaned?</h2>
+                    <p>Book now and get 10% off on your first service.</p>
+                    <button class="btn-cta" onclick="router('booking')"><i class="fa-solid fa-calendar-check"></i> Book Your Service Now</button>
+                </div>
+            </section>
+        </section>
+
         <!-- ABOUT PAGE -->
         <section id="about" class="page-section">
             <div class="page-header">
@@ -405,6 +282,148 @@
                 </div>
             </div>
         </section>
+        <!-- ================= PRICING PAGE ================= -->
+        <section id="pricing" class="page-section">
+            <div class="page-header">
+                <h1>Simple, Honest Pricing</h1>
+                <p>Transparent starting prices. No surprise charges after the job.</p>
+            </div>
+            <div class="pricing-page">
+                <div class="pricing-grid" id="pricing-grid"></div>
+                <p style="text-align:center; color: var(--muted); font-size: .85rem; max-width: 700px; margin: 28px auto 0;">
+                    Prices are starting rates for standard residential jobs; final cost depends on tank size, condition and location.
+                    Need a bulk or industrial quote? <a href="#" onclick="router('contact')">Talk to us</a>.
+                </p>
+            </div>
+        </section>
+
+        <!-- ================= GALLERY PAGE ================= -->
+        <section id="gallery" class="page-section">
+            <div class="page-header">
+                <h1>Our Work</h1>
+                <p>Real tanks, real equipment, real results.</p>
+            </div>
+            <div class="gallery-page">
+                <div class="gallery-grid">
+                    <figure class="gallery-item wide" onclick="openLightbox(this)">
+                        <img src="img1.png" alt="Technician cleaning a rooftop water tank">
+                        <figcaption class="gallery-cap"><strong>On-site tank cleaning</strong><span>Residential</span></figcaption>
+                    </figure>
+                    <figure class="gallery-item" onclick="openLightbox(this)">
+                        <img src="img2.png" alt="Water tank before and after cleaning">
+                        <figcaption class="gallery-cap"><strong>Before / after</strong><span>Result</span></figcaption>
+                    </figure>
+                    <figure class="gallery-item" onclick="openLightbox(this)">
+                        <img src="hero-technician.png" alt="Sohail Cleaning Services technician with equipment">
+                        <figcaption class="gallery-cap"><strong>Our crew &amp; kit</strong><span>Team</span></figcaption>
+                    </figure>
+                    <figure class="gallery-item" onclick="openLightbox(this)">
+                        <img src="https://images.unsplash.com/photo-1585739343360-316563d76343?auto=format&fit=crop&q=80&w=900" alt="High pressure jet cleaner">
+                        <figcaption class="gallery-cap"><strong>High-pressure jet</strong><span>Equipment</span></figcaption>
+                    </figure>
+                    <figure class="gallery-item" onclick="openLightbox(this)">
+                        <img src="https://images.unsplash.com/photo-1517646287270-a5a9ca602e5c?auto=format&fit=crop&q=80&w=900" alt="Industrial sludge vacuum">
+                        <figcaption class="gallery-cap"><strong>Sludge vacuum</strong><span>Equipment</span></figcaption>
+                    </figure>
+                    <figure class="gallery-item" onclick="openLightbox(this)">
+                        <img src="https://plus.unsplash.com/premium_photo-1664298135546-2495b2713606?auto=format&fit=crop&q=80&w=900" alt="UV-C disinfection lamp">
+                        <figcaption class="gallery-cap"><strong>UV-C disinfection</strong><span>Equipment</span></figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= FAQ PAGE ================= -->
+        <section id="faq" class="page-section">
+            <div class="page-header">
+                <h1>Frequently Asked Questions</h1>
+                <p>Everything you wanted to ask before booking.</p>
+            </div>
+            <div class="faq-section" style="padding-top: 0 !important;">
+                <div class="container">
+                    <div class="faq-container">
+                        <div class="faq-item">
+                            <div class="faq-question"><span>How long does tank cleaning take?</span><i class="fa-solid fa-chevron-down"></i></div>
+                            <div class="faq-answer"><p>For residential tanks (500–2000 litres), cleaning takes about 45–60 minutes. For larger commercial or industrial tanks it may take 2–3 hours depending on size and condition.</p></div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question"><span>Is the cleaning process safe?</span><i class="fa-solid fa-chevron-down"></i></div>
+                            <div class="faq-answer"><p>Yes. We use food-grade, eco-friendly cleaning agents that are completely safe for drinking water. Our UV sterilization ensures 99.9% germ-free water.</p></div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question"><span>How often should I clean my water tank?</span><i class="fa-solid fa-chevron-down"></i></div>
+                            <div class="faq-answer"><p>We recommend every 6 months for residential use. For commercial establishments, quarterly cleaning is advisable to maintain hygiene standards.</p></div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question"><span>What payment methods do you accept?</span><i class="fa-solid fa-chevron-down"></i></div>
+                            <div class="faq-answer"><p>Cash, UPI (GPay, PhonePe, Paytm), credit/debit cards and bank transfer. Payment is collected after the service is completed.</p></div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question"><span>Do you provide service in my area?</span><i class="fa-solid fa-chevron-down"></i></div>
+                            <div class="faq-answer"><p>We serve all of Kadapa and nearby areas. Enter your location during booking, and our team will confirm coverage.</p></div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="faq-question"><span>Can I reschedule my booking?</span><i class="fa-solid fa-chevron-down"></i></div>
+                            <div class="faq-answer"><p>Of course. Call or WhatsApp us on the helpline with your Booking ID and we will move you to a new slot.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CONTACT PAGE ================= -->
+        <section id="contact" class="page-section">
+            <div class="page-header">
+                <h1>Get In Touch</h1>
+                <p>Questions, bulk quotes or urgent jobs — we reply fast.</p>
+            </div>
+            <div class="contact-page">
+                <div class="contact-grid">
+                    <div class="contact-cards">
+                        <div class="contact-card">
+                            <i class="fa-solid fa-phone"></i>
+                            <h4>Call us</h4>
+                            <p><a href="tel:+919652229160">+91 96522 29160</a></p>
+                        </div>
+                        <div class="contact-card">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            <h4>WhatsApp</h4>
+                            <p><a href="https://wa.me/919652229160" target="_blank" rel="noopener">Chat with us</a></p>
+                        </div>
+                        <div class="contact-card">
+                            <i class="fa-solid fa-envelope"></i>
+                            <h4>Email</h4>
+                            <p><a href="mailto:info@cleaninservices.com">info@cleaninservices.com</a></p>
+                        </div>
+                        <div class="contact-card">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <h4>Service area</h4>
+                            <p>Kadapa &amp; nearby areas,<br>Andhra Pradesh</p>
+                        </div>
+                    </div>
+                    <form class="contact-form" onsubmit="sendContactMessage(event)">
+                        <h3>Send us a message</h3>
+                        <p>This opens WhatsApp with your message ready to send.</p>
+                        <div class="form-group">
+                            <label for="contact-name">Your name</label>
+                            <input type="text" id="contact-name" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-phone">Phone number</label>
+                            <input type="tel" id="contact-phone" placeholder="+91 98765 43210" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-message">Message</label>
+                            <textarea id="contact-message" rows="3" placeholder="Tell us what you need cleaned…" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary-uds" style="width:100%;">
+                            <i class="fa-brands fa-whatsapp"></i> Send on WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
         <!-- BOOKING PAGE (Fixed Layout) -->
         <section id="booking" class="page-section">
             <div class="page-header">
@@ -732,83 +751,64 @@
      GLOBAL MODALS - YE HAMESHA KAAM KARENGE
      ============================================= -->
 
-<!-- MODAL: Billing & Payment - NEW DESIGN -->
+<!-- MODAL: Billing & Payment -->
 <div id="billing-modal" class="admin-modal">
-    <div class="admin-modal-content" style="max-width: 500px;">
+    <div class="admin-modal-content" style="max-width: 520px;">
         <span class="close-admin-modal" onclick="closeAdminModal('billing-modal')">&times;</span>
-        
-        <h2 style="color: #1C3F78; text-align: center; margin-bottom: 20px;">
-            <i class="fa-solid fa-file-invoice-dollar"></i> Bill & Payment
+
+        <h2 style="text-align:center; margin-bottom:20px;">
+            <i class="fa-solid fa-file-invoice-dollar"></i> Bill &amp; Payment
         </h2>
-        
+
         <!-- Bill Summary -->
-        <div id="bill-summary" style="background:#f0f8ff; border: 2px dashed #46BCC6; padding:20px; border-radius:10px; text-align: center; margin-bottom: 20px;">
-            <!-- JS yahan details bharega -->
+        <div id="bill-summary" class="bill-summary" style="text-align:center; margin-bottom:20px;">
+            <!-- JS fills this -->
         </div>
 
-        <!-- Send Bill to WhatsApp -->
-        <div style="background: #f9f9f9; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
-            <label style="font-size: 0.9rem; font-weight: bold; color: #1C3F78; display: block; margin-bottom: 10px;">
-                <i class="fa-brands fa-whatsapp" style="color: #25d366;"></i> Send Bill to Customer:
+        <!-- Send Bill -->
+        <div style="background: rgba(255,255,255,.04); border:1px solid var(--line); padding:16px; border-radius:12px; margin-bottom:18px;">
+            <label style="font-size:.85rem; font-weight:600; display:block; margin-bottom:10px;">
+                <i class="fa-brands fa-whatsapp" style="color:#25d366;"></i> Send bill to customer
             </label>
-            <div style="display: flex; gap: 10px;">
-                <input type="tel" id="bill-cust-phone" class="full-width-select" style="flex: 1; padding: 12px;" placeholder="Customer Mobile Number">
-                <button class="btn-primary" style="background: #25d366; border:none; padding: 0 20px; font-weight: bold;" onclick="sendWhatsAppBill()">
+            <div style="display:flex; gap:10px;">
+                <input type="tel" id="bill-cust-phone" class="full-width-select" style="flex:1;" placeholder="Customer mobile number">
+                <button class="btn-whatsapp" onclick="sendWhatsAppBill()">
                     <i class="fa-solid fa-paper-plane"></i> Send
                 </button>
             </div>
         </div>
 
-        <!-- Payment Method Selection -->
-        <h3 style="text-align: center; color: #333; margin-bottom: 15px;">
-            <i class="fa-solid fa-hand-holding-dollar"></i> How did customer pay?
+        <!-- Payment method -->
+        <h3 style="text-align:center; margin-bottom:14px; font-size:1rem; color: var(--muted); text-transform:uppercase; letter-spacing:.08em;">
+            <i class="fa-solid fa-hand-holding-dollar"></i> How did the customer pay?
         </h3>
 
         <div class="billing-buttons-row">
-            <!-- Cash Payment Button -->
             <button class="btn-cash" onclick="collectCashPayment()">
                 <i class="fa-solid fa-money-bill-wave"></i>
                 <span>CASH</span>
-                <small style="font-weight: normal; font-size: 0.75rem;">Collected in Hand</small>
+                <small style="font-weight:400; font-size:.72rem; opacity:.75;">Collected in hand</small>
             </button>
-            
-            <!-- Online Payment Button -->
             <button class="btn-online" onclick="confirmOnlinePayment()">
                 <i class="fa-solid fa-mobile-screen-button"></i>
                 <span>ONLINE</span>
-                <small style="font-weight: normal; font-size: 0.75rem;">UPI / GPay / PhonePe</small>
+                <small style="font-weight:400; font-size:.72rem; opacity:.75;">UPI / GPay / PhonePe</small>
             </button>
         </div>
 
-        <!-- UPI Details (for reference) -->
-        <div style="margin-top: 20px; background: #e3f2fd; padding: 15px; border-radius: 8px; text-align: center;">
-            <p style="font-size: 0.85rem; color: #1565c0; margin-bottom: 10px;">
-                <i class="fa-solid fa-qrcode"></i> Customer Online Payment Details:
+        <!-- UPI details -->
+        <div style="margin-top:18px; background:rgba(45,226,192,.06); border:1px solid rgba(45,226,192,.25); padding:16px; border-radius:12px; text-align:center;">
+            <p style="font-size:.8rem; color:var(--muted); margin-bottom:10px;">
+                <i class="fa-solid fa-qrcode"></i> Customer online payment details
             </p>
-            <img id="upi-qr-code" src="" alt="UPI QR" style="width: 120px; height: 120px; border: 2px solid #fff; border-radius: 8px; margin-bottom: 10px;">
-            <p style="font-weight: bold; color: #1565c0; font-size: 0.9rem;">UPI ID: 9652229160-2@ibl</p>
+            <img id="upi-qr-code" src="" alt="UPI QR code" style="width:120px; height:120px; border-radius:10px; background:#fff; padding:6px; margin-bottom:10px;">
+            <p style="font-weight:700; color:var(--teal); font-size:.9rem; margin:0;">UPI ID: 9652229160-2@ibl</p>
         </div>
 
-        <input type="hidden" id="billing-job-id">
-    </div>
-</div>
-
-        <hr style="border: 0.5px solid #eee; margin: 15px 0;">
-
-        <!-- Send WhatsApp Receipt -->
-        <div style="margin-bottom: 15px;">
-            <label style="font-size: 0.9rem; font-weight: bold; color: #1C3F78;">Send Receipt to Customer:</label>
-            <div style="display: flex; gap: 10px; margin-top: 5px;">
-                <input type="tel" id="bill-cust-phone" class="full-width-select" style="flex: 1; padding: 10px;" placeholder="Customer Number">
-                <button class="btn-primary" style="background: #25d366; border:none; padding: 0 15px; font-weight: bold;" onclick="sendWhatsAppBill()"><i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i> Send Bill</button>
-            </div>
-            <small style="color: #888;">Sends a digital bill for both Cash & Online payments.</small>
-        </div>
-
-        <!-- Final Complete Button -->
-        <button class="btn-primary" style="width:100%; font-size:1.1rem; background: #2e7d32; padding: 15px; box-shadow: 0 5px 15px rgba(46, 125, 50, 0.4);" onclick="finalizeJobAndPayment()">
-            <i class="fa-solid fa-check-double"></i> Payment Received & Close Job
+        <button class="btn-primary" style="width:100%; margin-top:18px; padding:15px; border-radius:12px; font-size:.95rem;" onclick="finalizeJobAndPayment()">
+            <i class="fa-solid fa-check-double"></i> Payment Received &amp; Close Job
         </button>
+
         <input type="hidden" id="billing-job-id">
     </div>
 </div>
@@ -828,63 +828,63 @@
         <button class="btn-primary" style="width:100%; font-size:1.1rem;" onclick="loginAsPartner()">Enter Dashboard</button>
     </div>
 </div>
-   <!-- NEW PROFESSIONAL FOOTER -->
+   <!-- FOOTER -->
 <footer class="footer-uds">
     <div class="footer-main">
         <div class="footer-container">
-            <!-- Column 1: About -->
             <div class="footer-col">
                 <h3 class="footer-logo-text">Sohail Cleaning Services</h3>
-                <p>Professional water tank cleaning services for homes, offices, and industries. We ensure safe and hygienic water for your family.</p>
+                <p>Professional water tank cleaning and maintenance for homes, offices and industries. Safe, hygienic water for your family and your team.</p>
                 <div class="footer-social">
-                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
-                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
-                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Whatspap"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
                 </div>
             </div>
-            
-            <!-- Column 2: Quick Links -->
             <div class="footer-col">
                 <h4>Quick Links</h4>
                 <ul>
                     <li><a href="#" onclick="router('home')">Home</a></li>
                     <li><a href="#" onclick="router('about')">About Us</a></li>
-                    <li><a href="#" onclick="router('services')">Services</a></li>
-                    <li><a href="#" onclick="router('booking')">Book Now</a></li>
+                    <li><a href="#" onclick="router('pricing')">Pricing</a></li>
+                    <li><a href="#" onclick="router('gallery')">Gallery</a></li>
+                    <li><a href="#" onclick="router('faq')">FAQ</a></li>
                     <li><a href="#" onclick="router('contact')">Contact</a></li>
                 </ul>
             </div>
-            
-            <!-- Column 3: Services -->
             <div class="footer-col">
                 <h4>Our Services</h4>
                 <ul>
-                    <li><a href="#">Tank Cleaning</a></li>
-                    <li><a href="#">Pipeline Disinfection</a></li>
-                    <li><a href="#">UV Sterilization</a></li>
-                    <li><a href="#">Industrial Cleaning</a></li>
-                    <li><a href="#">Emergency Service</a></li>
+                    <li><a href="#" onclick="router('services')">Water Tank Cleaning</a></li>
+                    <li><a href="#" onclick="router('services')">Bathroom Deep Clean</a></li>
+                    <li><a href="#" onclick="router('services')">AC Foam-Jet Service</a></li>
+                    <li><a href="#" onclick="router('equipment')">Equipment We Use</a></li>
+                    <li><a href="#" onclick="router('booking')">Book a Service</a></li>
                 </ul>
             </div>
-            
-            <!-- Column 4: Contact -->
             <div class="footer-col">
                 <h4>Contact Us</h4>
                 <div class="footer-contact">
-                    <p><i class="fa-solid fa-phone"></i> +91 98765 43210</p>
-                    <p><i class="fa-solid fa-envelope"></i> info@cleaninservices.com</p>
-                    <p><i class="fa-solid fa-location-dot"></i> 123 Business Park, Mumbai, India</p>
+                    <p><i class="fa-solid fa-phone"></i> <a href="tel:+919652229160">+91 96522 29160</a></p>
+                    <p><i class="fa-solid fa-envelope"></i> <a href="mailto:info@cleaninservices.com">info@cleaninservices.com</a></p>
+                    <p><i class="fa-solid fa-location-dot"></i> Kadapa &amp; nearby areas, Andhra Pradesh</p>
+                    <p><i class="fa-solid fa-clock"></i> Mon–Sun, 8 AM – 8 PM</p>
                 </div>
             </div>
         </div>
     </div>
-    
     <div class="footer-bottom">
         <p>&copy; 2026 Sohail Cleaning Services. All Rights Reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
     </div>
 </footer>
+</main>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <img src="" alt="Enlarged gallery image" id="lightbox-img">
+</div>
  
     <script src="script.js"></script>
 </body>
